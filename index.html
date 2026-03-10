@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa Bilingüe British Council · IES Comuneros de Castilla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --uk-red: #CF142B;
+      --uk-blue: #012169;
+      --uk-white: #FFFFFF;
+      --gold: #C9A84C;
+      --gold-light: #f0d89a;
+      --cream: #FAF7F2;
+      --dark: #0a0f1e;
+      --text: #1a1f2e;
+      --text-light: #5a6070;
+      --border: rgba(1,33,105,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── UNION JACK STRIPE DECORATION ─── */
+    .uk-stripe {
+      height: 6px;
+      background: linear-gradient(90deg,
+        var(--uk-blue) 0%, var(--uk-blue) 30%,
+        var(--uk-red) 30%, var(--uk-red) 40%,
+        var(--uk-white) 40%, var(--uk-white) 45%,
+        var(--uk-red) 45%, var(--uk-red) 55%,
+        var(--uk-white) 55%, var(--uk-white) 60%,
+        var(--uk-red) 60%, var(--uk-red) 70%,
+        var(--uk-blue) 70%, var(--uk-blue) 100%
+      );
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: var(--uk-blue);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(1,33,105,0.3);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-flag {
+      width: 36px;
+      height: 24px;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      opacity: 0.75;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--uk-blue);
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+    }
+
+    /* Union Jack watermark */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 20px);
+    }
+
+    /* Red cross overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 900px;
+      background:
+        linear-gradient(rgba(207,20,43,0.06) 0 calc(50% - 60px), transparent calc(50% - 60px) calc(50% + 60px), rgba(207,20,43,0.06) calc(50% + 60px)),
+        linear-gradient(90deg, rgba(207,20,43,0.06) 0 calc(50% - 60px), transparent calc(50% - 60px) calc(50% + 60px), rgba(207,20,43,0.06) calc(50% + 60px));
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--uk-red);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #a80e22;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      divide: 1px solid var(--border);
+    }
+
+    .stat {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--uk-blue);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-num sup {
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+    }
+
+    .stat-accent {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: var(--uk-red);
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--uk-red);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--uk-blue);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    /* ─── ABOUT / INTRO ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .flag-graphic {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(1,33,105,0.2);
+      background: var(--uk-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* SVG Union Jack inline */
+    .flag-graphic svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .flag-overlay {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--uk-red);
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-style: italic;
+      box-shadow: 0 8px 24px rgba(207,20,43,0.3);
+      line-height: 1.4;
+    }
+
+    .flag-overlay strong {
+      display: block;
+      font-style: normal;
+      font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .about-text { padding-left: 1rem; }
+
+    .partner-logos {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .partner-logo-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .partner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--uk-blue);
+    }
+
+    /* ─── SUBJECTS ─── */
+    .subjects-section {
+      background: var(--uk-blue);
+      color: white;
+      padding: 5rem 2rem;
+    }
+
+    .subjects-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .subjects-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .subjects-header .section-label { color: var(--gold-light); }
+
+    .subjects-header .section-title {
+      color: white;
+      margin-bottom: 0.8rem;
+    }
+
+    .subjects-header p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .subject-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      transition: background 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .subject-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+
+    .subject-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .subject-card:nth-child(1) .subject-icon { background: rgba(207,20,43,0.25); }
+    .subject-card:nth-child(2) .subject-icon { background: rgba(201,168,76,0.2); }
+    .subject-card:nth-child(3) .subject-icon { background: rgba(0,180,150,0.2); }
+    .subject-card:nth-child(4) .subject-icon { background: rgba(100,180,255,0.2); }
+    .subject-card:nth-child(5) .subject-icon { background: rgba(200,100,255,0.2); }
+
+    .subject-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .subject-detail {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    .subject-hours {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 0.8rem;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── FEATURES ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--uk-red);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 12px 40px rgba(1,33,105,0.1);
+      transform: translateY(-4px);
+    }
+
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(1,33,105,0.08);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--uk-blue);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ─── CAMBRIDGE / CERTIFICATION ─── */
+    .cert-section {
+      background: linear-gradient(135deg, #fdf9f0, #fef6e8);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 5rem 2rem;
+    }
+
+    .cert-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .cert-badge-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .cert-badge {
+      background: white;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(201,168,76,0.2);
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .cambridge-logo {
+      width: 80px;
+      height: 80px;
+      background: var(--uk-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: white;
+      font-style: italic;
+      letter-spacing: -2px;
+    }
+
+    .cert-badge-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--uk-blue);
+      margin-bottom: 0.4rem;
+    }
+
+    .cert-badge-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    .b2-badge {
+      display: inline-block;
+      background: var(--uk-blue);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 900;
+      font-family: 'Playfair Display', serif;
+      padding: 8px 24px;
+      border-radius: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .cert-text .section-title { margin-bottom: 1rem; }
+
+    .cert-highlights {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .cert-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .cert-highlights li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--uk-blue);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* ─── TIMETABLE ─── */
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .timetable th {
+      background: var(--uk-blue);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .timetable th:first-child { border-radius: 8px 0 0 0; }
+    .timetable th:last-child { border-radius: 0 8px 0 0; }
+
+    .timetable td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .timetable tr:last-child td { border-bottom: none; }
+    .timetable tr:nth-child(even) td { background: rgba(1,33,105,0.025); }
+
+    .timetable td .subject-pill {
+      display: inline-block;
+      background: var(--uk-blue);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .hours-chip {
+      display: inline-block;
+      background: rgba(207,20,43,0.1);
+      color: var(--uk-red);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ─── CONTACT / CTA SECTION ─── */
+    .cta-section {
+      background: var(--uk-red);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .cta-section .section-label { color: rgba(255,255,255,0.6); }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-cards {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 1.2rem 1.8rem;
+      min-width: 200px;
+    }
+
+    .contact-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 4px;
+    }
+
+    .contact-card-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .cta-link {
+      display: inline-block;
+      background: white;
+      color: var(--uk-red);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .cta-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .footer-brand span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+      opacity: 0;
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 800px) {
+      .about-grid, .cert-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { order: -1; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:nth-child(2n) { border-right: none; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.hidden {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP STRIPE -->
+<div class="uk-stripe"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <!-- Inline Union Jack SVG mini -->
+      <div class="nav-logo-flag">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+          <rect width="60" height="40" fill="#012169"/>
+          <path d="M0,0 L60,40 M60,0 L0,40" stroke="white" stroke-width="8"/>
+          <path d="M0,0 L60,40 M60,0 L0,40" stroke="#CF142B" stroke-width="5"/>
+          <path d="M30,0 V40 M0,20 H60" stroke="white" stroke-width="12"/>
+          <path d="M30,0 V40 M0,20 H60" stroke="#CF142B" stroke-width="8"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Programa Bilingüe
+        <span>IES Comuneros de Castilla · Burgos</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre el Programa</a></li>
+      <li><a href="#asignaturas">Asignaturas</a></li>
+      <li><a href="#certificacion">Cambridge B2</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge animate delay-1">Programa Educativo Bilingüe · MEC / British Council</div>
+    <h1 class="animate delay-2">
+      Una educación<br><em>bilingüe y bicultural</em><br>en el corazón de Burgos
+    </h1>
+    <p class="hero-sub animate delay-3">
+      El IES Comuneros de Castilla ofrece un programa de inmersión lingüística en inglés integrado en el currículo oficial de Castilla y León y el currículo británico.
+    </p>
+
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <div class="stat-num">9–11</div>
+      <div class="stat-label">Horas lectivas<br>semanales en inglés</div>
+      <span class="stat-accent"></span>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Asignaturas<br>impartidas en inglés</div>
+      <span class="stat-accent"></span>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">B2</div>
+      <div class="stat-label">Certificado Cambridge<br>First for Schools</div>
+      <span class="stat-accent"></span>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">1996</div>
+      <div class="stat-label">Año de inicio<br>del convenio MEC/BC</div>
+      <span class="stat-accent"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="sobre">
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="flag-graphic">
+          <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="900" height="600" fill="#012169"/>
+            <!-- White saltire -->
+            <path d="M0,0 L900,600 M900,0 L0,600" stroke="white" stroke-width="120"/>
+            <!-- Red saltire -->
+            <path d="M0,0 L900,600" stroke="#CF142B" stroke-width="80"/>
+            <path d="M900,0 L0,600" stroke="#CF142B" stroke-width="80"/>
+            <!-- White cross -->
+            <rect x="350" y="0" width="200" height="600" fill="white"/>
+            <rect x="0" y="200" width="900" height="200" fill="white"/>
+            <!-- Red cross -->
+            <rect x="375" y="0" width="150" height="600" fill="#CF142B"/>
+            <rect x="0" y="225" width="900" height="150" fill="#CF142B"/>
+          </svg>
+        </div>
+        <div class="flag-overlay">
+          <strong>Desde 1996</strong>
+          Programa pionero<br>en España
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <p class="section-label">¿Qué es el PEB?</p>
+        <h2 class="section-title">Inmersión lingüística y bicultural</h2>
+        <p class="section-body">
+          El <strong>Proyecto Educativo Bilingüe (PEB)</strong> es fruto del convenio entre el Ministerio de Educación y Formación Profesional, el <strong>British Council</strong> y la <strong>Junta de Castilla y León</strong>. Su objetivo es ofrecer a los alumnos una educación bilingüe donde exista una inmersión lingüística y cultural en las dos culturas —inglesa y española— a través de un currículo integrado.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          El IES Comuneros de Castilla es uno de los centros de referencia en Burgos para este programa, con profesores especialistas en cada área y el apoyo de auxiliares de conversación nativos.
+        </p>
+
+        <div class="partner-logos">
+          <div class="partner-logo-item">
+            <span class="partner-dot" style="background: #012169;"></span>
+            British Council
+          </div>
+          <div class="partner-logo-item">
+            <span class="partner-dot" style="background: #CF142B;"></span>
+            MEC / España
+          </div>
+          <div class="partner-logo-item">
+            <span class="partner-dot" style="background: #8B0000;"></span>
+            Junta Castilla y León
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS SECTION -->
+<section id="asignaturas" class="subjects-section">
+  <div class="subjects-inner">
+    <div class="subjects-header reveal">
+      <p class="section-label">Currículo en inglés</p>
+      <h2 class="section-title">Asignaturas impartidas en inglés</h2>
+      <p>Todas las materias son impartidas por profesores especialistas en sus áreas, con metodología AICLE (Aprendizaje Integrado de Contenidos y Lenguas Extranjeras).</p>
+    </div>
+
+    <div class="subjects-grid">
+      <div class="subject-card reveal">
+        <div class="subject-icon">🇬🇧</div>
+        <div class="subject-name">Inglés</div>
+        <div class="subject-detail">Lengua inglesa con enfoque comunicativo avanzado para todos los cursos de la ESO.</div>
+        <div class="subject-hours">5h/semana en todos los cursos · +1h extra vs. alumnos no PEB en 1º · +2h extra en 2º–4º ESO</div>
+      </div>
+
+      <div class="subject-card reveal">
+        <div class="subject-icon">🌍</div>
+        <div class="subject-name">Geografía e Historia</div>
+        <div class="subject-detail">Perspectiva comparada de las culturas española y británica a través de la historia y el mundo.</div>
+        <div class="subject-hours">3h/semana · todos los cursos ESO</div>
+      </div>
+
+      <div class="subject-card reveal">
+        <div class="subject-icon">⚗️</div>
+        <div class="subject-name">Física y Química</div>
+        <div class="subject-detail">Ciencias en inglés con vocabulario técnico científico internacional desde 2º de la ESO.</div>
+        <div class="subject-hours">3h/semana · 2º ESO</div>
+      </div>
+
+      <div class="subject-card reveal">
+        <div class="subject-icon">🌱</div>
+        <div class="subject-name">Biología y Geología</div>
+        <div class="subject-detail">Ciencias naturales integradas con metodología activa y terminología científica en inglés.</div>
+        <div class="subject-hours">3h en 1º · 2h en 3º · 4h en 4º ESO</div>
+      </div>
+
+      <div class="subject-card reveal">
+        <div class="subject-icon">📊</div>
+        <div class="subject-name">Economía</div>
+        <div class="subject-detail">Materia troncal optativa en 4º de la ESO con enfoque internacional y vocabulario empresarial.</div>
+        <div class="subject-hours">4h/semana · 4º ESO (optativa)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="section" id="ventajas">
+    <div class="reveal">
+      <p class="section-label">Por qué elegirnos</p>
+      <h2 class="section-title">Ventajas del programa</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-num">01</div>
+        <div class="feature-title">Currículo bicultural integrado</div>
+        <p class="feature-desc">Los contenidos se trabajan simultáneamente desde la perspectiva del currículo oficial de Castilla y León y el currículo británico.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">02</div>
+        <div class="feature-title">Profesores especialistas</div>
+        <p class="feature-desc">Cada asignatura en inglés es impartida por un docente especialista en su área, con formación específica en enseñanza bilingüe.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">03</div>
+        <div class="feature-title">Auxiliares de conversación nativos</div>
+        <p class="feature-desc">El centro cuenta con el apoyo de uno o más auxiliares de conversación procedentes de países de habla inglesa.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">04</div>
+        <div class="feature-title">Certificación internacional</div>
+        <p class="feature-desc">Los alumnos pueden presentarse al examen Cambridge First for Schools B2 en el propio centro, con validez internacional.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">05</div>
+        <div class="feature-title">Metodología AICLE</div>
+        <p class="feature-desc">Aprendizaje Integrado de Contenidos y Lenguas Extranjeras: los alumnos aprenden materias en inglés de forma natural y contextualizada.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">06</div>
+        <div class="feature-title">Reconocimiento nacional</div>
+        <p class="feature-desc">El IES Comuneros es uno de los institutos de referencia del convenio MEC/British Council en la comunidad de Castilla y León.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMETABLE -->
+<section style="background: white; padding: 0;">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-label">Distribución horaria</p>
+      <h2 class="section-title">Horas lectivas por asignatura y curso</h2>
+    </div>
+    <div class="reveal" style="overflow-x: auto;">
+      <table class="timetable">
+        <thead>
+          <tr>
+            <th>Asignatura</th>
+            <th>1º ESO</th>
+            <th>2º ESO</th>
+            <th>3º ESO</th>
+            <th>4º ESO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="subject-pill">Inglés</span>
+              <div style="font-size:0.75rem; color:var(--text-light); margin-top:4px;">5h PEB vs. 4h (1º) / 3h (2º–4º) resto alumnos</div>
+            </td>
+            <td><span class="hours-chip">5h</span><br><span style="font-size:0.72rem;color:var(--text-light);">+1h extra</span></td>
+            <td><span class="hours-chip">5h</span><br><span style="font-size:0.72rem;color:var(--text-light);">+2h extra</span></td>
+            <td><span class="hours-chip">5h</span><br><span style="font-size:0.72rem;color:var(--text-light);">+2h extra</span></td>
+            <td><span class="hours-chip">5h</span><br><span style="font-size:0.72rem;color:var(--text-light);">+2h extra</span></td>
+          </tr>
+          <tr>
+            <td><span class="subject-pill">Geografía e Historia</span></td>
+            <td><span class="hours-chip">3h</span></td>
+            <td><span class="hours-chip">3h</span></td>
+            <td><span class="hours-chip">3h</span></td>
+            <td><span class="hours-chip">3h</span></td>
+          </tr>
+          <tr>
+            <td><span class="subject-pill">Física y Química</span></td>
+            <td>–</td>
+            <td><span class="hours-chip">3h</span></td>
+            <td>–</td>
+            <td>–</td>
+          </tr>
+          <tr>
+            <td><span class="subject-pill">Biología y Geología</span></td>
+            <td><span class="hours-chip">3h</span></td>
+            <td>–</td>
+            <td><span class="hours-chip">2h</span></td>
+            <td><span class="hours-chip">4h*</span></td>
+          </tr>
+          <tr>
+            <td><span class="subject-pill">Economía</span></td>
+            <td>–</td>
+            <td>–</td>
+            <td>–</td>
+            <td><span class="hours-chip">4h*</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600; color: var(--uk-blue);">Total horas en inglés</td>
+            <td style="font-weight:700; color: var(--uk-red);">11h</td>
+            <td style="font-weight:700; color: var(--uk-red);">11h</td>
+            <td style="font-weight:700; color: var(--uk-red);">10h</td>
+            <td style="font-weight:700; color: var(--uk-red);">10–11h</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.8rem; font-size:0.8rem; color: var(--text-light);">* Según elección de materia troncal en 4º ESO.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMBRIDGE CERTIFICATION -->
+<section id="certificacion" class="cert-section">
+  <div class="cert-inner">
+    <div class="cert-badge-wrap reveal">
+      <div class="cert-badge">
+        <div class="cambridge-logo">C</div>
+        <div class="cert-badge-title">First for Schools</div>
+        <p class="cert-badge-sub">Cambridge English Qualification · Reconocimiento internacional</p>
+        <div class="b2-badge">Nivel B2</div>
+        <p style="margin-top:1rem; font-size:0.8rem; color:var(--text-light); line-height:1.5;">Marco Común Europeo de Referencia<br>para las Lenguas (MCER)</p>
+      </div>
+    </div>
+
+    <div class="cert-text reveal">
+      <p class="section-label">Certificación Cambridge</p>
+      <h2 class="section-title">Obtén el First for Schools en tu propio instituto</h2>
+      <p class="section-body">
+        Los alumnos del PEB en <strong>3º y 4º de la ESO</strong> tienen la posibilidad de presentarse, en el propio centro, al examen <em>Cambridge First for Schools</em>. Al superarlo, obtienen el certificado de nivel <strong>B2</strong> del Marco Común Europeo, con validez internacional reconocida en universidades, empresas y administraciones de todo el mundo.
+      </p>
+      <ul class="cert-highlights">
+        <li>Examen realizado en el propio IES Comuneros de Castilla</li>
+        <li>Certificado reconocido internacionalmente por Cambridge</li>
+        <li>Nivel B2: usuario independiente avanzado del inglés</li>
+        <li>Válido para acceso universitario y oportunidades laborales</li>
+        <li>Preparación integrada en el currículo del programa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contacto" class="cta-section">
+  <div class="cta-inner">
+    <p class="section-label">Información y contacto</p>
+    <h2>¿Quieres que tu hijo forme parte del PEB?</h2>
+    <p>Contacta con el IES Comuneros de Castilla para conocer el proceso de inscripción, los requisitos y los plazos del Programa Educativo Bilingüe.</p>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-label">Teléfono</div>
+        <div class="contact-card-value">947 214 211</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">Correo electrónico</div>
+        <div class="contact-card-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1b2b222b2b2c2c2f2a5b7e7f6e787a3571786277357e68">[email&#160;protected]</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">Dirección</div>
+        <div class="contact-card-value">C/ Batalla de Villalar, s/n · 09006 Burgos</div>
+      </div>
+    </div>
+
+    <a href="http://iescomunerosdecastilla.centros.educa.jcyl.es" target="_blank" class="cta-link">
+      Visitar la web del centro →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      IES Comuneros de Castilla
+      <span>Programa Educativo Bilingüe · British Council · Burgos</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://www.britishcouncil.es" target="_blank">British Council España</a></li>
+      <li><a href="https://www.educa.jcyl.es" target="_blank">Junta de Castilla y León</a></li>
+      <li><a href="http://iescomunerosdecastilla.centros.educa.jcyl.es" target="_blank">Web del Centro</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="uk-stripe"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => 
